@@ -1,0 +1,216 @@
+/* Global Styles */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  margin: 0;
+  background-color: #f4f7f6;
+  color: #333;
+}
+
+/* Navigation Bar */
+nav {
+  display: flex;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+nav a, nav button {
+  text-decoration: none;
+  color: #5a5a5a;
+  font-weight: 500;
+  margin-right: 20px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+nav a:hover {
+  background-color: #f0f0f0;
+}
+
+nav button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+nav button:hover {
+  background-color: #0056b3;
+}
+
+/* Page Content */
+.page-container {
+  max-width: 1200px; /* Widened for more cards */
+  margin: 30px auto;
+  padding: 20px;
+}
+
+/* Listings Container */
+.listings-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Slightly larger cards */
+  gap: 25px;
+}
+
+/* Individual Listing Card */
+.listing-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 12px; /* Softer corners */
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  position: relative; /* Needed for absolute positioning of delete button */
+  overflow: hidden; /* Keeps image corners rounded */
+  
+  /* --- HOVER "POP" EFFECT --- */
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.listing-card:hover {
+  transform: scale(1.03); /* Lifts the card up */
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12); /* Deeper shadow */
+}
+/* --- --- */
+
+
+/* --- THIS IS THE IMAGE STYLE --- */
+.listing-image {
+  width: 100%;
+  height: 220px; /* Taller images */
+  object-fit: cover;
+  /* No border-radius, it's handled by overflow:hidden on parent */
+}
+/* --- --- */
+
+
+/* Wrapper for text content in card */
+.listing-card-content {
+  padding: 15px 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* Makes this fill the available space */
+}
+
+.listing-card h3 {
+  margin-top: 0;
+  color: #007bff;
+  font-size: 1.1rem;
+}
+
+.listing-card p {
+  flex-grow: 1; /* Makes description take up available space */
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.listing-card h4 {
+  font-size: 1.3rem;
+  color: #333;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* --- NEW DELETE BUTTON STYLE --- */
+.delete-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10; /* Sits on top of the image */
+  
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #dc3545;
+  border: 1px solid #dc3545;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 30px;
+  text-align: center;
+  
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.delete-button:hover {
+  background-color: #dc3545;
+  color: white;
+  transform: scale(1.1);
+}
+/* --- --- */
+
+/* --- NEW PURCHASE BUTTON STYLE --- */
+.purchase-button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background-color 0.2s ease;
+  /* No border-radius, it's flush with the bottom */
+}
+
+.purchase-button:hover {
+  background-color: #218838;
+}
+/* --- --- */
+
+
+/* Form Styling */
+form {
+  display: flex;
+  flex-direction: column;
+}
+form div {
+  margin-bottom: 15px;
+}
+form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+form input[type="text"],
+form input[type="email"],
+form input[type="password"],
+form input[type="number"],
+form textarea,
+form input[type="file"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box; 
+}
+
+form button {
+  padding: 12px 15px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+form button:hover {
+  background-color: #218838;
+}
+
+form button:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+}
